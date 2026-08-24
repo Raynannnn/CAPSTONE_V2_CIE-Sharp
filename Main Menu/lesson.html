@@ -6,26 +6,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CIE-Sharp | Adventure</title>
+    <title>CIE-Sharp | Choose Your Character</title>
 
     <link rel="stylesheet" href="lesson.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+        rel="stylesheet"
+    >
 
 </head>
 
 <body>
 
-<!-- =========================
-     GAME HEADER
-========================= -->
+<!-- GAME HEADER -->
 
 <header class="game-header">
 
     <a href="/index.html" class="back-button">
         ← Exit
     </a>
+
 
     <div class="game-logo">
 
@@ -65,14 +69,12 @@
 
 
 
-<!-- =========================
-     GAME WORLD
-========================= -->
+<!-- GAME WORLD -->
 
 <main class="game-world">
 
 
-    <!-- BACKGROUND DECORATION -->
+
 
     <div class="dungeon-glow"></div>
 
@@ -84,9 +86,7 @@
 
 
 
-    <!-- =========================
-         INTRO
-    ========================= -->
+    <!--INTRO -->
 
     <section class="game-intro">
 
@@ -99,43 +99,74 @@
         </h1>
 
         <p>
-            Enter the ancient library and begin your journey
-            through the world of C# programming.
+            Before your journey begins, choose the witch
+            who will accompany you through the Arcane Library.
         </p>
+
+        <button
+            id="openCharacterSelect"
+            class="choose-character-main"
+            type="button"
+        >
+            ✦ CHOOSE YOUR CHARACTER
+        </button>
 
     </section>
 
 
 
-    <!-- =========================
-         ADVENTURE AREA
-    ========================= -->
+    <!-- CURRENT CHARACTER + BOOK -->
 
     <section class="adventure-area">
 
 
-        <!-- CHARACTER PLACEHOLDER -->
+        <!-- CHARACTER BOX -->
 
         <div class="character-area">
 
-            <div class="character-placeholder">
+            <div
+                id="selectedCharacterCard"
+                class="selected-character-card"
+            >
 
-                <span>?</span>
+                <div class="selected-character-image">
+
+                    <img
+                        id="selectedCharacterImage"
+                        src="images/characters/noe.png"
+                        alt="Selected Character"
+                    >
+
+                </div>
+
+                <div class="character-name">
+
+                    <strong id="selectedCharacterName">
+                        NO CHARACTER
+                    </strong>
+
+                    <small id="selectedCharacterRole">
+                        Choose your witch
+                    </small>
+
+                </div>
 
             </div>
 
-            <div class="character-name">
-                <strong>YOUR CHARACTER</strong>
-                <small>Coming Soon</small>
-            </div>
+
+            <button
+                id="changeCharacterButton"
+                class="change-character-button"
+                type="button"
+            >
+                Change Character
+            </button>
 
         </div>
 
 
 
-        <!-- =========================
-             MAIN BOOK
-        ========================= -->
+        <!-- MAIN BOOK -->
 
         <div class="main-book">
 
@@ -170,13 +201,22 @@
                 </span>
 
                 <h2>
-                    Choose a Chapter
+                    Book I
                 </h2>
 
                 <p>
-                    Explore each book, complete the challenges,
-                    and unlock the next part of your adventure.
+                    The first chapter of your adventure begins
+                    here. Choose your character before entering
+                    the Arcane Library.
                 </p>
+
+
+                <button
+                    class="enter-book-button"
+                    onclick="location.href='lesson1.html'"
+                >
+                    OPEN BOOK I →
+                </button>
 
             </div>
 
@@ -184,24 +224,24 @@
 
 
 
-        <!-- =========================
-             QUEST INFO
-        ========================= -->
+        <!-- QUEST INFO -->
 
         <div class="quest-panel">
 
             <div class="quest-title">
+
                 <span>✦</span>
                 CURRENT QUEST
+
             </div>
 
             <h3>
-                Begin Your C# Journey
+                THE FIRST SPELL
             </h3>
 
             <p>
-                Enter the first book and learn the foundations
-                of C# programming.
+                Choose your witch and prepare to enter
+                the first book of the CIE-Sharp journey.
             </p>
 
             <div class="quest-progress">
@@ -224,9 +264,7 @@
 
 
 
-    <!-- =========================
-         BOOK MAP
-    ========================= -->
+    <!--BOOK MAP -->
 
     <section class="book-map">
 
@@ -242,7 +280,7 @@
             </h2>
 
             <p>
-                Complete each chapter to continue your journey.
+                Complete each chapter to continue your adventure.
             </p>
 
         </div>
@@ -256,7 +294,8 @@
 
             <button
                 class="story-book active-book"
-                onclick="location.href='lesson1.html'"
+                onclick="openBook1()"
+                type="button"
             >
 
                 <div class="book-number">
@@ -278,12 +317,12 @@
                 <div class="book-info">
 
                     <h3>
-                        Introduction to C#
+                        The First Spell
                     </h3>
 
                     <p>
-                        Discover what C# is and begin
-                        your programming adventure.
+                        Begin your journey and discover
+                        the foundations of C# programming.
                     </p>
 
                     <span class="play-label">
@@ -446,8 +485,8 @@
                     </h3>
 
                     <p>
-                        Explore repetition using for,
-                        while, and do-while loops.
+                        Explore repetition using
+                        for, while, and do-while loops.
                     </p>
 
                     <span class="lock-label">
@@ -588,7 +627,7 @@
 
 
     <!-- =========================
-         GAME RULE
+         TIP
     ========================= -->
 
     <section class="game-tip">
@@ -604,16 +643,326 @@
             </strong>
 
             <p>
-                Complete the activities inside each book
-                to earn XP and unlock the next chapter.
+                Your chosen witch will accompany you
+                throughout your CIE-Sharp journey.
             </p>
 
         </div>
 
     </section>
 
-
 </main>
+
+
+
+<!-- =========================
+     CHARACTER SELECT MODAL
+========================= -->
+
+<div
+    id="characterModal"
+    class="character-modal"
+>
+
+    <div class="character-modal-content">
+
+
+        <!-- CLOSE -->
+
+        <button
+            id="closeCharacterSelect"
+            class="character-close"
+            type="button"
+        >
+            ×
+        </button>
+
+
+        <!-- TITLE -->
+
+        <div class="character-modal-header">
+
+            <span>
+                CHARACTER SELECTION
+            </span>
+
+            <h2>
+                Choose Your Witch
+            </h2>
+
+            <p>
+                Each witch specializes in a different
+                part of the C# learning journey.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             CHARACTER ROW
+        ========================= -->
+
+        <div class="character-row">
+
+
+            <!-- NOE -->
+
+            <button
+                class="character-option logic"
+                data-character="noe"
+                type="button"
+            >
+
+                <div class="character-option-image">
+
+                    <img
+                        src="images/characters/noe.png"
+                        alt="Logic Witch Noe"
+                    >
+
+                </div>
+
+                <span class="character-class">
+                    LOGIC WITCH
+                </span>
+
+                <h3>
+                    Noe
+                </h3>
+
+                <small>
+                    Logic & Problem-Solving
+                </small>
+
+            </button>
+
+
+
+            <!-- RAYNAN -->
+
+            <button
+                class="character-option data"
+                data-character="raynan"
+                type="button"
+            >
+
+                <div class="character-option-image">
+
+                    <img
+                        src="images/characters/raynan.png"
+                        alt="Data Witch Raynan"
+                    >
+
+                </div>
+
+                <span class="character-class">
+                    DATA WITCH
+                </span>
+
+                <h3>
+                    Raynan
+                </h3>
+
+                <small>
+                    C# Fundamentals & Data
+                </small>
+
+            </button>
+
+
+
+            <!-- PRECY -->
+
+            <button
+                class="character-option codeweaver"
+                data-character="precy"
+                type="button"
+            >
+
+                <div class="character-option-image">
+
+                    <img
+                        src="images/characters/precy.png"
+                        alt="Codeweaver Witch Precy"
+                    >
+
+                </div>
+
+                <span class="character-class">
+                    CODEWEAVER WITCH
+                </span>
+
+                <h3>
+                    Precy
+                </h3>
+
+                <small>
+                    C# Syntax & Structure
+                </small>
+
+            </button>
+
+
+
+            <!-- BEA -->
+
+            <button
+                class="character-option ember"
+                data-character="bea"
+                type="button"
+            >
+
+                <div class="character-option-image">
+
+                    <img
+                        src="images/characters/bea.png"
+                        alt="Ember Witch Bea"
+                    >
+
+                </div>
+
+                <span class="character-class">
+                    EMBER WITCH
+                </span>
+
+                <h3>
+                    Bea
+                </h3>
+
+                <small>
+                    Practice & Challenges
+                </small>
+
+            </button>
+
+
+
+            <!-- JOSES -->
+
+            <button
+                class="character-option logiccraft"
+                data-character="joses"
+                type="button"
+            >
+
+                <div class="character-option-image">
+
+                    <img
+                        src="images/characters/joses.png"
+                        alt="Logiccraft Witch Joses"
+                    >
+
+                </div>
+
+                <span class="character-class">
+                    LOGICCRAFT WITCH
+                </span>
+
+                <h3>
+                    Joses
+                </h3>
+
+                <small>
+                    Applications & Solutions
+                </small>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =========================
+             CHARACTER DETAILS
+        ========================= -->
+
+        <div
+            id="characterDetails"
+            class="character-details hidden"
+        >
+
+            <div class="character-description">
+
+                <span id="detailClass">
+                    LOGIC WITCH
+                </span>
+
+                <h2 id="detailName">
+                    Noe
+                </h2>
+
+                <h3 id="detailSpecialty">
+                    Programming Logic & Problem-Solving
+                </h3>
+
+                <p id="detailDescription">
+                    The Logic Witch specializes in understanding
+                    programming logic and solving problems through
+                    structured thinking.
+                </p>
+
+
+                <div class="character-stat">
+
+                    <span>
+                        SPECIALTY
+                    </span>
+
+                    <strong id="detailStat">
+                        LOGIC
+                    </strong>
+
+                </div>
+
+
+                <button
+                    id="confirmCharacter"
+                    class="confirm-character"
+                    type="button"
+                >
+                    CHOOSE THIS CHARACTER
+                </button>
+
+            </div>
+
+
+
+            <!-- VIDEO -->
+
+            <div class="character-video-box">
+
+                <div class="video-label">
+                    CHARACTER INTRO
+                </div>
+
+                <video
+                    id="characterVideo"
+                    controls
+                    preload="metadata"
+                >
+
+                    <source
+                        id="characterVideoSource"
+                        src=""
+                        type="video/mp4"
+                    >
+
+                    Your browser does not support video playback.
+
+                </video>
+
+                <p id="videoPlaceholder">
+                    Character animation preview will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 
@@ -635,4 +984,5 @@
 <script src="lesson.js"></script>
 
 </body>
+
 </html>
