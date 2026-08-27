@@ -1,9 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@font-face{
+    font-family:'PixelTitle';
+    src:url('fonts/PressStart2P-Regular.ttf') format('truetype');
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+}
 
+@font-face{
+    font-family:'PixelText';
+    src:url('fonts/VT323-Regular.ttf') format('truetype');
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+}
 
-/* =========================
-   RESET
-========================= */
+/*RESET*/
+
 
 *{
     margin:0;
@@ -19,7 +31,7 @@ html{
 
 body{
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     background:#080c17;
 
@@ -32,9 +44,8 @@ body{
 }
 
 
-/* =========================
-   GAME HEADER
-========================= */
+/*GAME HEADER*/
+
 
 .game-header{
 
@@ -88,7 +99,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:16px;
 
@@ -99,7 +110,7 @@ body{
 
     color:#64748b;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:15px;
 
@@ -174,7 +185,7 @@ body{
 
     color:#64748b;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:14px;
 
@@ -189,7 +200,7 @@ body{
 
     color:#60a5fa;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:12px;
 
@@ -200,16 +211,15 @@ body{
 
     color:#cbd5e1;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:17px;
 
 }
 
 
-/* =========================
-   GAME WORLD
-========================= */
+/*GAME WORLD*/
+
 
 .game-world{
 
@@ -240,9 +250,8 @@ body{
 }
 
 
-/* =========================
-   GRID
-========================= */
+/*GRID*/
+
 
 .game-world::before{
 
@@ -333,9 +342,8 @@ body{
 }
 
 
-/* =========================
-   INTRO
-========================= */
+/*INTRO*/
+
 
 .game-intro{
 
@@ -381,7 +389,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:32px;
 
@@ -413,9 +421,8 @@ body{
 }
 
 
-/* =========================
-   MAIN CHARACTER BUTTON
-========================= */
+/*MAIN CHARACTER BUTTON*/
+
 
 .choose-character-main{
 
@@ -431,7 +438,7 @@ body{
 
     color:#93c5fd;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:10px;
 
@@ -459,9 +466,8 @@ body{
 }
 
 
-/* =========================
-   ADVENTURE AREA
-========================= */
+/*ADVENTURE AREA*/
+
 
 .adventure-area{
 
@@ -486,9 +492,8 @@ body{
 }
 
 
-/* =========================
-   CHARACTER AREA
-========================= */
+/*CHARACTER AREA*/
+
 
 .character-area{
 
@@ -559,7 +564,7 @@ body{
 
     color:#cbd5e1;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:8px;
 
@@ -597,7 +602,7 @@ body{
 
     color:#94a3b8;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:16px;
 
@@ -617,9 +622,8 @@ body{
 }
 
 
-/* =========================
-   MAIN BOOK
-========================= */
+/*MAIN BOOK*/
+
 
 .main-book{
 
@@ -712,7 +716,7 @@ body{
 
     color:#60a5fa;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:25px;
 
@@ -738,7 +742,7 @@ body{
 
     color:white;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:19px;
 
@@ -817,7 +821,7 @@ body{
 
     color:#172554;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:18px;
 
@@ -853,7 +857,7 @@ body{
 
     color:white;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:9px;
 
@@ -875,9 +879,8 @@ body{
 }
 
 
-/* =========================
-   QUEST PANEL
-========================= */
+/*QUEST PANEL*/
+
 
 .quest-panel{
 
@@ -922,7 +925,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:11px;
 
@@ -985,9 +988,8 @@ body{
 }
 
 
-/* =========================
-   BOOK MAP
-========================= */
+/*BOOK MAP*/
+
 
 .book-map{
 
@@ -1028,7 +1030,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:22px;
 
@@ -1198,7 +1200,7 @@ body{
 
     color:#f1f5f9;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:12px;
 
@@ -1271,9 +1273,8 @@ body{
 }
 
 
-/* =========================
-   GAME TIP
-========================= */
+/*GAME TIP*/
+
 
 .game-tip{
 
@@ -1329,7 +1330,7 @@ body{
 
     color:#f1f5f9;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:9px;
 
@@ -1347,9 +1348,8 @@ body{
 }
 
 
-/* =========================================================
-   CHARACTER SELECTION MODAL
-========================================================= */
+/*CHARACTER SELECTION MODAL*/
+
 
 .character-modal{
 
@@ -1408,9 +1408,8 @@ body{
 }
 
 
-/* =========================
-   CLOSE
-========================= */
+/*CLOSE*/
+
 
 .character-close{
 
@@ -1450,9 +1449,8 @@ body{
 }
 
 
-/* =========================
-   MODAL HEADER
-========================= */
+/*MODAL HEADER*/
+
 
 .character-modal-header{
 
@@ -1469,7 +1467,7 @@ body{
 
     color:#60a5fa;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:18px;
 
@@ -1484,7 +1482,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:23px;
 
@@ -1504,9 +1502,8 @@ body{
 }
 
 
-/* =========================
-   CHARACTER ROW
-========================= */
+/*CHARACTER ROW*/
+
 
 .character-row{
 
@@ -1590,9 +1587,8 @@ body{
 }
 
 
-/* =========================
-   CHARACTER COLORS
-========================= */
+/*CHARACTER COLORS*/
+
 
 .character-option.logic .character-option-image{
 
@@ -1654,9 +1650,8 @@ body{
 }
 
 
-/* =========================
-   SELECTED CHARACTER COLORS
-========================= */
+/*SELECTED CHARACTER COLORS*/
+
 
 .character-option.logic.selected{
 
@@ -1708,15 +1703,14 @@ body{
 }
 
 
-/* =========================
-   CHARACTER TEXT
-========================= */
+/*CHARACTER TEXT*/
+
 
 .character-class{
 
     display:block;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:15px;
 
@@ -1733,7 +1727,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:12px;
 
@@ -1752,7 +1746,7 @@ body{
 
     color:#64748b;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:15px;
 
@@ -1761,9 +1755,8 @@ body{
 }
 
 
-/* =========================
-   DETAILS
-========================= */
+/*DETAILS*/
+
 
 .character-details{
 
@@ -1806,7 +1799,7 @@ body{
 
     color:#60a5fa;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:17px;
 
@@ -1821,7 +1814,7 @@ body{
 
     color:#f8fafc;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:22px;
 
@@ -1882,16 +1875,15 @@ body{
 
     color:#60a5fa;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:10px;
 
 }
 
 
-/* =========================
-   CONFIRM
-========================= */
+/*CONFIRM*/
+
 
 .confirm-character{
 
@@ -1909,7 +1901,7 @@ body{
 
     color:white;
 
-    font-family:'Press Start 2P', cursive;
+    font-family:'PixelTitle', monospace;
 
     font-size:9px;
 
@@ -1931,9 +1923,8 @@ body{
 }
 
 
-/* =========================
-   VIDEO
-========================= */
+/*VIDEO*/
+
 
 .character-video-box{
 
@@ -1952,7 +1943,7 @@ body{
 
     color:#60a5fa;
 
-    font-family:'VT323', monospace;
+    font-family:'PixelText', monospace;
 
     font-size:18px;
 
@@ -1995,9 +1986,8 @@ body{
 }
 
 
-/* =========================
-   SELECTED CHARACTER CARD COLORS
-========================= */
+/*SELECTED CHARACTER CARD COLORS*/
+
 
 .selected-character-card.logic{
 
@@ -2069,9 +2059,8 @@ body{
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/*FOOTER*/
+
 
 footer{
 
@@ -2095,9 +2084,8 @@ footer p{
 }
 
 
-/* =========================
-   TABLET
-========================= */
+/*TABLET*/
+
 
 @media(max-width:1050px){
 
@@ -2149,7 +2137,8 @@ footer p{
 }
 
 
-/* MOBILE*/
+/*MOBILE*/
+
 
 @media(max-width:650px){
 
@@ -2418,7 +2407,8 @@ footer p{
 
 }
 
-/* CHARACTER FLOAT ANIMATION */
+/*CHARACTER FLOAT ANIMATION*/
+
 
 .character-float{
     animation:
@@ -2452,7 +2442,8 @@ footer p{
 
 }
 
-/* CHARACTER MAGICAL GLOW */
+/*CHARACTER MAGICAL GLOW*/
+
 
 .character-option.logic .character-float{
     filter:
@@ -2494,7 +2485,8 @@ footer p{
         );
 }
 
-/*SELECTED CHARACTER GLOW */
+/*SELECTED CHARACTER GLOW*/
+
 
 .selected-character-card.logic .character-float{
     filter:
@@ -2534,4 +2526,52 @@ footer p{
             0 0 16px
             rgba(37,99,235,.45)
         );
+}
+
+/*MUSIC CONTROL*/
+
+
+.music-control{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:500;
+}
+
+
+.music-control button{
+
+    width:48px;
+    height:48px;
+
+    border:2px solid #334155;
+
+    border-radius:50%;
+
+    background:#111827;
+
+    color:#cbd5e1;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.35);
+
+    transition:.25s;
+
+}
+
+
+.music-control button:hover{
+
+    background:#1e293b;
+
+    border-color:#60a5fa;
+
+    transform:translateY(-3px);
+
 }

@@ -509,3 +509,70 @@ characterModal.addEventListener(
 ========================================================= */
 
 loadSavedCharacter();
+
+/* =========================================================
+   BACKGROUND MUSIC
+========================================================= */
+
+var bgMusic =
+    document.getElementById("bgMusic");
+
+var musicButton =
+    document.getElementById("musicButton");
+
+
+/* Volume */
+
+bgMusic.volume = 1.00;
+
+
+/* Try to remember music setting */
+
+var musicEnabled =
+    localStorage.getItem("cieSharpMusic");
+
+
+/*  MUSIC BUTTON */
+
+musicButton.addEventListener(
+    "click",
+    function(){
+
+        if(bgMusic.paused){
+
+            bgMusic.play()
+                .then(function(){
+
+                    musicButton.innerText = "🔊";
+
+                    localStorage.setItem(
+                        "cieSharpMusic",
+                        "on"
+                    );
+
+                })
+                .catch(function(){
+
+                    alert(
+                        "Click the music button again to start the music."
+                    );
+
+                });
+
+        }
+
+        else{
+
+            bgMusic.pause();
+
+            musicButton.innerText = "🔇";
+
+            localStorage.setItem(
+                "cieSharpMusic",
+                "off"
+            );
+
+        }
+
+    }
+);

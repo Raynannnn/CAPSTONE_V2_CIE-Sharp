@@ -10,19 +10,28 @@
 
     <link rel="stylesheet" href="lesson.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
-        rel="stylesheet"
-    >
-
 </head>
 
 <body>
 
+    <audio
+    id="bgMusic"
+    src="audio/Title Theme.mp3"
+    loop>
+</audio>
+
 <!-- GAME HEADER -->
+ 
+ <div class="music-control">
+
+    <button
+        id="musicButton"
+        type="button"
+        aria-label="Toggle background music">
+        🔇
+    </button>
+
+</div>
 
 <header class="game-header">
 
@@ -970,9 +979,7 @@
 
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER-->
 
 <footer>
 
