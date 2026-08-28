@@ -1,0 +1,1134 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'VT323', monospace;
+
+    background:#080b12;
+
+    color:white;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.battle-background{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:-3;
+
+}
+
+
+.background-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            rgba(5,8,15,.72),
+            rgba(5,8,15,.88)
+        );
+
+    z-index:-2;
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.battle-header{
+
+    min-height:75px;
+
+    padding:12px 5%;
+
+    display:grid;
+
+    grid-template-columns:1fr auto 1fr;
+
+    align-items:center;
+
+    background:rgba(7,11,22,.94);
+
+    border-bottom:2px solid #29364f;
+
+}
+
+
+.back-button{
+
+    width:max-content;
+
+    text-decoration:none;
+
+    color:#cbd5e1;
+
+    background:#172033;
+
+    border:1px solid #334155;
+
+    padding:8px 15px;
+
+    border-radius:6px;
+
+    font-size:14px;
+
+    transition:.25s;
+
+}
+
+
+.back-button:hover{
+
+    background:#263451;
+
+    color:white;
+
+}
+
+
+.book-title{
+
+    text-align:center;
+
+}
+
+
+.book-title span{
+
+    color:#60a5fa;
+
+    font-size:11px;
+
+    letter-spacing:2px;
+
+}
+
+
+.book-title h1{
+
+    color:white;
+
+    font-size:22px;
+
+    letter-spacing:2px;
+
+}
+
+
+.question-counter{
+
+    text-align:right;
+
+    color:#64748b;
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+}
+
+
+.question-counter strong{
+
+    display:block;
+
+    color:#60a5fa;
+
+    font-size:16px;
+
+}
+
+
+/* =========================
+   GAME CONTAINER
+========================= */
+
+.game-container{
+
+    width:92%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:40px 0 70px;
+
+}
+
+
+/* =========================
+   STORY INTRO
+========================= */
+
+.story-intro{
+
+    min-height:75vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+.story-box{
+
+    width:600px;
+
+    max-width:95%;
+
+    padding:45px;
+
+    text-align:center;
+
+    background:rgba(10,15,28,.94);
+
+    border:2px solid #334155;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,.6),
+
+        0 0 30px rgba(37,99,235,.08);
+
+}
+
+
+.chapter-label{
+
+    color:#60a5fa;
+
+    font-size:12px;
+
+    letter-spacing:3px;
+
+}
+
+
+.story-box h2{
+
+    margin:15px 0;
+
+    font-size:36px;
+
+}
+
+
+.story-box p{
+
+    color:#94a3b8;
+
+    font-size:16px;
+
+    line-height:1.7;
+
+    margin-bottom:10px;
+
+}
+
+
+.enemy-intro{
+
+    display:block;
+
+    margin:20px 0;
+
+    color:#ef4444;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+}
+
+
+.story-box button{
+
+    margin-top:15px;
+
+    padding:13px 28px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    border-radius:5px;
+
+    transition:.25s;
+
+}
+
+
+.story-box button:hover{
+
+    background:#3b82f6;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* =========================
+   BATTLE AREA
+========================= */
+
+.battle-area{
+
+    display:grid;
+
+    grid-template-columns:1fr 180px 1fr;
+
+    align-items:center;
+
+    min-height:420px;
+
+    gap:20px;
+
+}
+
+
+/* =========================
+   FIGHTER
+========================= */
+
+.fighter{
+
+    text-align:center;
+
+}
+
+
+.fighter-name{
+
+    color:#f8fafc;
+
+    font-size:23px;
+
+    letter-spacing:1px;
+
+}
+
+
+.fighter-role{
+
+    color:#64748b;
+
+    font-size:12px;
+
+    margin-bottom:12px;
+
+}
+
+
+/* =========================
+   HP
+========================= */
+
+.hp-container{
+
+    width:220px;
+
+    max-width:100%;
+
+    margin:0 auto 15px;
+
+}
+
+
+.hp-label{
+
+    text-align:left;
+
+    color:#94a3b8;
+
+    font-size:10px;
+
+    margin-bottom:4px;
+
+}
+
+
+.hp-bar{
+
+    height:14px;
+
+    background:#1e293b;
+
+    border:1px solid #475569;
+
+    padding:2px;
+
+}
+
+
+.hp-fill{
+
+    height:100%;
+
+    width:100%;
+
+    transition:.5s;
+
+}
+
+
+.player-hp{
+
+    background:#22c55e;
+
+}
+
+
+.enemy-hp{
+
+    background:#ef4444;
+
+}
+
+
+.hp-container span{
+
+    display:block;
+
+    text-align:right;
+
+    color:#cbd5e1;
+
+    font-size:11px;
+
+    margin-top:4px;
+
+}
+
+
+/* =========================
+   CHARACTER
+========================= */
+
+.character-frame{
+
+    width:210px;
+
+    height:210px;
+
+    max-width:90%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(37,99,235,.16),
+            transparent 65%
+        );
+
+    border:2px solid #29364f;
+
+}
+
+
+.character-placeholder{
+
+    width:150px;
+
+    height:180px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:90px;
+
+    animation:
+
+        floating 2.5s ease-in-out infinite;
+
+}
+
+
+.imp-placeholder{
+
+    font-size:90px;
+
+    animation:
+
+        enemyFloat 1.8s ease-in-out infinite;
+
+}
+
+
+@keyframes floating{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+
+@keyframes enemyFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-7px);
+
+    }
+
+}
+
+
+/* =========================
+   VS
+========================= */
+
+.battle-middle{
+
+    text-align:center;
+
+}
+
+
+.versus{
+
+    color:#facc15;
+
+    font-size:35px;
+
+    font-weight:bold;
+
+}
+
+
+.battle-message{
+
+    margin-top:15px;
+
+    color:#94a3b8;
+
+    font-size:12px;
+
+}
+
+
+/* =========================
+   ATTACK VIDEO
+========================= */
+
+.attack-animation{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:50;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(0,0,0,.65);
+
+    pointer-events:none;
+
+}
+
+
+.attack-animation.show{
+
+    display:flex;
+
+}
+
+
+.attack-animation video{
+
+    width:70%;
+
+    max-width:800px;
+
+    max-height:70vh;
+
+    object-fit:contain;
+
+}
+
+
+/* =========================
+   QUESTION AREA
+========================= */
+
+.question-area{
+
+    max-width:850px;
+
+    margin:20px auto 0;
+
+    padding:30px;
+
+    background:rgba(10,15,28,.96);
+
+    border:2px solid #29364f;
+
+}
+
+
+.question-type{
+
+    color:#60a5fa;
+
+    font-size:11px;
+
+    letter-spacing:2px;
+
+    margin-bottom:8px;
+
+}
+
+
+.question-area h2{
+
+    font-size:25px;
+
+    margin-bottom:20px;
+
+}
+
+
+/* =========================
+   CODE
+========================= */
+
+.code-display{
+
+    background:#050811;
+
+    border:1px solid #334155;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    color:#93c5fd;
+
+    font-family:monospace;
+
+    font-size:17px;
+
+    white-space:pre-wrap;
+
+    text-align:left;
+
+}
+
+
+/* =========================
+   ANSWERS
+========================= */
+
+.answers{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+}
+
+
+.answer-button{
+
+    padding:14px;
+
+    background:#172033;
+
+    border:1px solid #334155;
+
+    color:#e2e8f0;
+
+    font-family:inherit;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    transition:.2s;
+
+}
+
+
+.answer-button:hover{
+
+    background:#263451;
+
+    border-color:#60a5fa;
+
+}
+
+
+.answer-button.correct{
+
+    background:#14532d;
+
+    border-color:#22c55e;
+
+}
+
+
+.answer-button.wrong{
+
+    background:#7f1d1d;
+
+    border-color:#ef4444;
+
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback{
+
+    min-height:25px;
+
+    margin-top:15px;
+
+    font-size:15px;
+
+    text-align:center;
+
+}
+
+
+.feedback.correct{
+
+    color:#4ade80;
+
+}
+
+
+.feedback.wrong{
+
+    color:#f87171;
+
+}
+
+
+/* =========================
+   GAME STATS
+========================= */
+
+.game-stats{
+
+    max-width:850px;
+
+    margin:20px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    background:rgba(10,15,28,.94);
+
+    border:1px solid #29364f;
+
+}
+
+
+.game-stats div{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-right:1px solid #29364f;
+
+}
+
+
+.game-stats div:last-child{
+
+    border-right:none;
+
+}
+
+
+.game-stats span{
+
+    display:block;
+
+    color:#64748b;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+}
+
+
+.game-stats strong{
+
+    color:#60a5fa;
+
+    font-size:18px;
+
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(3,6,14,.94);
+
+}
+
+
+.result-screen.show{
+
+    display:flex;
+
+}
+
+
+.result-box{
+
+    width:600px;
+
+    max-width:90%;
+
+    padding:45px;
+
+    text-align:center;
+
+    background:#0d1424;
+
+    border:2px solid #3b82f6;
+
+    box-shadow:0 0 50px rgba(37,99,235,.18);
+
+}
+
+
+.result-icon{
+
+    font-size:55px;
+
+}
+
+
+.result-box > span{
+
+    color:#60a5fa;
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+}
+
+
+.result-box h1{
+
+    margin:10px 0 15px;
+
+    font-size:32px;
+
+}
+
+
+.result-box p{
+
+    color:#94a3b8;
+
+    line-height:1.7;
+
+}
+
+
+.final-stats{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:50px;
+
+    margin:25px 0;
+
+}
+
+
+.final-stats strong{
+
+    display:block;
+
+    color:#facc15;
+
+    font-size:30px;
+
+}
+
+
+.final-stats span{
+
+    color:#64748b;
+
+    font-size:10px;
+
+}
+
+
+.result-box button{
+
+    padding:13px 25px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    .battle-header{
+
+        grid-template-columns:1fr;
+
+        gap:10px;
+
+        text-align:center;
+
+    }
+
+
+    .back-button{
+
+        margin:auto;
+
+    }
+
+
+    .question-counter{
+
+        text-align:center;
+
+    }
+
+
+    .battle-area{
+
+        grid-template-columns:1fr;
+
+        gap:25px;
+
+    }
+
+
+    .battle-middle{
+
+        order:2;
+
+    }
+
+
+    .player-fighter{
+
+        order:1;
+
+    }
+
+
+    .enemy-fighter{
+
+        order:3;
+
+    }
+
+
+    .character-frame{
+
+        width:160px;
+
+        height:160px;
+
+    }
+
+
+    .character-placeholder,
+    .imp-placeholder{
+
+        font-size:65px;
+
+    }
+
+}
+
+
+@media(max-width:550px){
+
+    .game-container{
+
+        width:94%;
+
+    }
+
+
+    .story-box{
+
+        padding:30px 20px;
+
+    }
+
+
+    .story-box h2{
+
+        font-size:27px;
+
+    }
+
+
+    .question-area{
+
+        padding:20px;
+
+    }
+
+
+    .answers{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .game-stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .game-stats div{
+
+        border-right:none;
+
+        border-bottom:1px solid #29364f;
+
+    }
+
+
+    .game-stats div:last-child{
+
+        border-bottom:none;
+
+    }
+
+}

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book I | C# Beginnings</title>
+
+    <link rel="stylesheet" href="book1.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     BACKGROUND VIDEO
+========================= -->
+
+<video class="battle-background" autoplay muted loop playsinline>
+
+    <source src="videos/book1-dungeon-bg.mp4" type="video/mp4">
+
+</video>
+
+<div class="background-overlay"></div>
+
+
+<!-- =========================
+     GAME HEADER
+========================= -->
+
+<header class="battle-header">
+
+    <a href="/Main Menu/lesson.html" class="back-button">
+        ← EXIT
+    </a>
+
+    <div class="book-title">
+
+        <span>BOOK I</span>
+
+        <h1>C# BEGINNINGS</h1>
+
+    </div>
+
+    <div class="question-counter">
+
+        QUESTION
+
+        <strong id="questionNumber">1 / 9</strong>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN GAME
+========================= -->
+
+<main class="game-container">
+
+
+    <!-- =========================
+         STORY INTRO
+    ========================= -->
+
+    <section class="story-intro" id="storyIntro">
+
+        <div class="story-box">
+
+            <span class="chapter-label">
+                THE FORGOTTEN ACADEMY
+            </span>
+
+            <h2>The Syntax Imp Appears...</h2>
+
+            <p>
+                The abandoned academy has been corrupted.
+                Strange symbols are disappearing from the
+                magical C# terminals.
+            </p>
+
+            <p>
+                A small creature emerges from the shadows.
+            </p>
+
+            <strong class="enemy-intro">
+                THE SYNTAX IMP
+            </strong>
+
+            <button id="startBattleButton">
+                ENTER THE TRIAL
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BATTLE AREA
+    ========================= -->
+
+    <section class="battle-area" id="battleArea">
+
+
+        <!-- PLAYER -->
+
+        <div class="fighter player-fighter">
+
+            <div class="fighter-name" id="playerName">
+                Logic Witch
+            </div>
+
+            <div class="fighter-role" id="playerRole">
+                The Problem Solver
+            </div>
+
+
+            <div class="hp-container">
+
+                <div class="hp-label">
+                    HP
+                </div>
+
+                <div class="hp-bar">
+
+                    <div
+                        class="hp-fill player-hp"
+                        id="playerHp"
+                    ></div>
+
+                </div>
+
+                <span id="playerHpText">
+                    100 / 100
+                </span>
+
+            </div>
+
+
+            <div class="character-frame">
+
+                <div
+                    class="character-placeholder"
+                    id="playerCharacter"
+                >
+                    🧙
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VS -->
+
+        <div class="battle-middle">
+
+            <div class="versus">
+                VS
+            </div>
+
+            <div class="battle-message" id="battleMessage">
+                Choose your answer...
+            </div>
+
+        </div>
+
+
+        <!-- ENEMY -->
+
+        <div class="fighter enemy-fighter">
+
+            <div class="fighter-name">
+                Syntax Imp
+            </div>
+
+            <div class="fighter-role">
+                Corruptor of Symbols
+            </div>
+
+
+            <div class="hp-container">
+
+                <div class="hp-label">
+                    IMP HP
+                </div>
+
+                <div class="hp-bar enemy-bar">
+
+                    <div
+                        class="hp-fill enemy-hp"
+                        id="enemyHp"
+                    ></div>
+
+                </div>
+
+                <span id="enemyHpText">
+                    100 / 100
+                </span>
+
+            </div>
+
+
+            <div class="character-frame imp-frame">
+
+                <div class="imp-placeholder">
+                    👹
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         ATTACK VIDEO
+========================= -->
+
+    <div
+        class="attack-animation"
+        id="attackAnimation"
+    >
+
+        <video
+            id="attackVideo"
+            muted
+            playsinline
+        >
+
+            <source
+                id="attackVideoSource"
+                src=""
+                type="video/mp4"
+            >
+
+        </video>
+
+    </div>
+
+
+    <!-- =========================
+         QUESTION AREA
+========================= -->
+
+    <section
+        class="question-area"
+        id="questionArea"
+    >
+
+        <div class="question-type" id="questionType">
+            SYNTAX REPAIR
+        </div>
+
+        <h2 id="questionText">
+            What symbol is missing?
+        </h2>
+
+
+        <div
+            class="code-display"
+            id="codeDisplay"
+        ></div>
+
+
+        <div
+            class="answers"
+            id="answers"
+        ></div>
+
+
+        <div class="feedback" id="feedback"></div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME FOOTER INFO
+========================= -->
+
+    <section class="game-stats">
+
+        <div>
+
+            <span>ESSENCE</span>
+
+            <strong id="essence">
+                0
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>POWER</span>
+
+            <strong id="score">
+                0
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>TRIAL</span>
+
+            <strong id="trialStatus">
+                0 / 9
+            </strong>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     VICTORY SCREEN
+========================= -->
+
+<section
+    class="result-screen"
+    id="resultScreen"
+>
+
+    <div class="result-box">
+
+        <div class="result-icon">
+            🔮
+        </div>
+
+        <span>
+            TRIAL COMPLETE
+        </span>
+
+        <h1>
+            CODE ESSENCE RESTORED
+        </h1>
+
+        <p>
+            The Syntax Imp has been defeated.
+            The first fragment of the Great C# Spellbook
+            has been recovered.
+        </p>
+
+        <div class="final-stats">
+
+            <div>
+                <strong id="finalScore">
+                    0
+                </strong>
+
+                <span>POWER</span>
+            </div>
+
+            <div>
+                <strong id="finalEssence">
+                    0
+                </strong>
+
+                <span>ESSENCE</span>
+            </div>
+
+        </div>
+
+        <button onclick="location.href='lesson.html'">
+            RETURN TO JOURNEY
+        </button>
+
+    </div>
+
+</section>
+
+
+<script src="book1.js"></script>
+
+</body>
+</html>
