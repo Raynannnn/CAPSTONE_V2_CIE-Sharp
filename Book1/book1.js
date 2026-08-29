@@ -3,66 +3,70 @@
 ========================= */
 
 var selectedCharacter =
-    localStorage.getItem("selectedWitch") || "Logic Witch";
+    localStorage.getItem("selectedCharacter") || "noe";
 
 
 var characters = {
 
-    "Logic Witch": {
+    noe: {
 
         name: "Logic Witch",
 
         role: "The Problem Solver",
 
-        emoji: "🧠",
+        image: "images/noe.png",
 
         attackVideo: "videos/logic-witch-attack.mp4"
 
     },
 
-    "Data Witch": {
+
+    raynan: {
 
         name: "Data Witch",
 
         role: "The Keeper of Knowledge",
 
-        emoji: "📊",
+        image: "images/raynan.png",
 
         attackVideo: "videos/data-witch-attack.mp4"
 
     },
 
-    "Codeweaver Witch": {
+
+    precy: {
 
         name: "Codeweaver Witch",
 
         role: "The Master of Syntax",
 
-        emoji: "⚙️",
+        image: "images/precy.png",
 
         attackVideo: "videos/codeweaver-witch-attack.mp4"
 
     },
 
-    "Ember Witch": {
+
+    bea: {
 
         name: "Ember Witch",
 
         role: "The Challenge Master",
 
-        emoji: "🔥",
+        image: "images/bea.png",
 
         attackVideo: "videos/ember-witch-attack.mp4"
 
     },
 
-    "Logicraft Witch": {
+
+    joses: {
 
         name: "Logicraft Witch",
 
         role: "The Creative Builder",
 
-        emoji: "✨",
+        image: "images/joses.png",
 
         attackVideo: "videos/logicraft-witch-attack.mp4"
 
@@ -71,8 +75,10 @@ var characters = {
 };
 
 
-var player = characters[selectedCharacter] ||
-             characters["Logic Witch"];
+var player =
+    characters[selectedCharacter] ||
+    characters.noe;
+
 
 
 /* =========================
@@ -82,11 +88,26 @@ var player = characters[selectedCharacter] ||
 document.getElementById("playerName").textContent =
     player.name;
 
+
 document.getElementById("playerRole").textContent =
     player.role;
 
-document.getElementById("playerCharacter").textContent =
-    player.emoji;
+
+document.getElementById("playerCharacter").src =
+    player.image;
+
+
+document.getElementById("playerCharacter").alt =
+    player.name;
+
+
+document.getElementById("startWitchImage").src =
+    player.image;
+
+
+document.getElementById("startWitchName").textContent =
+    player.name;
+
 
 
 /* =========================
@@ -107,6 +128,20 @@ var answered = false;
 
 
 /* =========================
+   POWER UPS
+========================= */
+
+var hintCount = 2;
+
+var healCount = 1;
+
+var doubleCount = 1;
+
+var doublePowerActive = false;
+
+
+
+/* =========================
    QUESTIONS
 ========================= */
 
@@ -119,7 +154,12 @@ var questions = [
 
         code: "int age = 20__",
 
-        answers: [";", ":", ",", "."],
+        answers: [
+            ";",
+            ":",
+            ",",
+            "."
+        ],
 
         correct: 0
     },
@@ -132,7 +172,12 @@ var questions = [
 
         code: 'Console.WriteLine("Hello World"__);',
 
-        answers: [";", ":", ",", "."],
+        answers: [
+            ";",
+            ":",
+            ",",
+            "."
+        ],
 
         correct: 0
     },
@@ -141,11 +186,16 @@ var questions = [
     {
         type: "SYNTAX REPAIR",
 
-        question: "What symbol is missing?",
+        question: "Which symbol ends a C# statement?",
 
-        code: 'Console.WriteLine("Hello World"__);',
+        code: "int score = 100__",
 
-        answers: [";", ":", ",", "."],
+        answers: [
+            ";",
+            ":",
+            "{",
+            "}"
+        ],
 
         correct: 0
     },
@@ -154,7 +204,8 @@ var questions = [
     {
         type: "CODE ASSEMBLY",
 
-        question: "Arrange the code blocks in the correct order.",
+        question:
+        "Arrange the code blocks in the correct order.",
 
         code:
 `Console.WriteLine("Welcome!");
@@ -181,7 +232,8 @@ static void Main()
     {
         type: "CODE ASSEMBLY",
 
-        question: "Arrange the code blocks in the correct order.",
+        question:
+        "Arrange the code blocks in the correct order.",
 
         code:
 `int score = 100;
@@ -208,7 +260,8 @@ static void Main()
     {
         type: "CODE ASSEMBLY",
 
-        question: "Arrange the code blocks in the correct order.",
+        question:
+        "Which line should come first?",
 
         code:
 `Console.WriteLine(score);
@@ -234,7 +287,8 @@ int score = 50;
     {
         type: "SPELL FORMATTING",
 
-        question: "Which code is properly formatted?",
+        question:
+        "Which code is properly formatted?",
 
         code:
 `A.
@@ -270,7 +324,8 @@ if (score > 50)
     {
         type: "SPELL FORMATTING",
 
-        question: "Which code is properly formatted?",
+        question:
+        "Which code is properly formatted?",
 
         code:
 `A.
@@ -304,7 +359,8 @@ B.
     {
         type: "SPELL FORMATTING",
 
-        question: "Which code is properly formatted?",
+        question:
+        "Which code is properly formatted?",
 
         code:
 `A.
@@ -339,6 +395,7 @@ Console.WriteLine("Adult")
 ];
 
 
+
 /* =========================
    ELEMENTS
 ========================= */
@@ -346,53 +403,70 @@ Console.WriteLine("Adult")
 var questionNumber =
     document.getElementById("questionNumber");
 
+
 var questionType =
     document.getElementById("questionType");
+
 
 var questionText =
     document.getElementById("questionText");
 
+
 var codeDisplay =
     document.getElementById("codeDisplay");
+
 
 var answers =
     document.getElementById("answers");
 
+
 var feedback =
     document.getElementById("feedback");
+
 
 var playerHp =
     document.getElementById("playerHp");
 
+
 var enemyHp =
     document.getElementById("enemyHp");
+
 
 var playerHpText =
     document.getElementById("playerHpText");
 
+
 var enemyHpText =
     document.getElementById("enemyHpText");
+
 
 var scoreDisplay =
     document.getElementById("score");
 
+
 var essenceDisplay =
     document.getElementById("essence");
+
 
 var trialStatus =
     document.getElementById("trialStatus");
 
+
 var battleMessage =
     document.getElementById("battleMessage");
+
 
 var attackAnimation =
     document.getElementById("attackAnimation");
 
+
 var attackVideo =
     document.getElementById("attackVideo");
 
+
 var attackVideoSource =
     document.getElementById("attackVideoSource");
+
 
 
 /* =========================
@@ -401,15 +475,20 @@ var attackVideoSource =
 
 document
     .getElementById("startBattleButton")
-    .addEventListener("click", function(){
+    .addEventListener(
+        "click",
+        function(){
 
-        document
-            .getElementById("storyIntro")
-            .classList.add("hidden");
+            document
+                .getElementById("startScreen")
+                .style.display = "none";
 
-        loadQuestion();
 
-    });
+            loadQuestion();
+
+        }
+    );
+
 
 
 /* =========================
@@ -420,62 +499,85 @@ function loadQuestion(){
 
     answered = false;
 
-    var q = questions[currentQuestion];
+
+    var q =
+        questions[currentQuestion];
+
 
     questionNumber.textContent =
         (currentQuestion + 1) +
         " / " +
         questions.length;
 
+
     questionType.textContent =
         q.type;
+
 
     questionText.textContent =
         q.question;
 
+
     codeDisplay.textContent =
         q.code;
 
-    feedback.textContent = "";
+
+    feedback.textContent =
+        "";
+
 
     feedback.className =
         "feedback";
 
-    answers.innerHTML = "";
+
+    answers.innerHTML =
+        "";
 
 
-    for(var i = 0; i < q.answers.length; i++){
+    for(
+        var i = 0;
+        i < q.answers.length;
+        i++
+    ){
 
         var button =
             document.createElement("button");
 
+
         button.className =
             "answer-button";
+
 
         button.textContent =
             q.answers[i];
 
+
         button.dataset.index =
             i;
+
 
         button.addEventListener(
             "click",
             checkAnswer
         );
 
+
         answers.appendChild(button);
 
     }
+
 
     trialStatus.textContent =
         currentQuestion +
         " / " +
         questions.length;
 
+
     battleMessage.textContent =
         "Choose your answer...";
 
 }
+
 
 
 /* =========================
@@ -485,43 +587,83 @@ function loadQuestion(){
 function checkAnswer(event){
 
     if(answered){
+
         return;
+
     }
+
 
     answered = true;
 
+
     var selected =
-        Number(event.target.dataset.index);
+        Number(
+            event.target.dataset.index
+        );
+
 
     var correct =
         questions[currentQuestion].correct;
 
+
     var buttons =
-        document.querySelectorAll(".answer-button");
+        document.querySelectorAll(
+            ".answer-button"
+        );
 
 
     if(selected === correct){
 
-        event.target.classList.add("correct");
+        event.target.classList.add(
+            "correct"
+        );
+
 
         feedback.textContent =
             "✓ Correct! Your spell strikes the Syntax Imp!";
 
-        feedback.classList.add("correct");
+
+        feedback.classList.add(
+            "correct"
+        );
+
 
         battleMessage.textContent =
             player.name +
             " casts a spell!";
 
-        score += 100;
+
+        var damage = 100 / questions.length;
+
+
+        var points = 100;
+
+
+        if(doublePowerActive){
+
+            damage *= 2;
+
+            points *= 2;
+
+            doublePowerActive = false;
+
+        }
+
+
+        score += points;
 
         essence += 10;
 
-        enemyHP -= 100 / questions.length;
+
+        enemyHP -= damage;
+
 
         if(enemyHP < 0){
+
             enemyHP = 0;
+
         }
+
 
         playAttack();
 
@@ -529,23 +671,38 @@ function checkAnswer(event){
 
     else{
 
-        event.target.classList.add("wrong");
+        event.target.classList.add(
+            "wrong"
+        );
 
-        buttons[correct].classList.add("correct");
+
+        buttons[correct].classList.add(
+            "correct"
+        );
+
 
         feedback.textContent =
-            "✗ Incorrect! The Syntax Imp corrupts your spell.";
+            "✗ Incorrect! The Syntax Imp attacks!";
 
-        feedback.classList.add("wrong");
+
+        feedback.classList.add(
+            "wrong"
+        );
+
 
         battleMessage.textContent =
             "The Syntax Imp attacks!";
 
+
         playerHP -= 20;
 
+
         if(playerHP < 0){
+
             playerHP = 0;
+
         }
+
 
         updateHP();
 
@@ -555,41 +712,79 @@ function checkAnswer(event){
     scoreDisplay.textContent =
         score;
 
+
     essenceDisplay.textContent =
         essence;
 
 
-    setTimeout(function(){
-
-        if(playerHP <= 0){
-
-            gameOver();
-
-            return;
-
-        }
+    disableAnswers();
 
 
-        if(currentQuestion >= questions.length - 1){
+    setTimeout(
 
-            finishGame();
+        function(){
 
-            return;
+            if(playerHP <= 0){
 
-        }
+                gameOver();
+
+                return;
+
+            }
 
 
-        currentQuestion++;
+            if(
+                currentQuestion >=
+                questions.length - 1
+            ){
 
-        loadQuestion();
+                finishGame();
 
-    }, 2200);
+                return;
+
+            }
+
+
+            currentQuestion++;
+
+            loadQuestion();
+
+        },
+
+        1800
+
+    );
 
 }
 
 
+
 /* =========================
-   ATTACK VIDEO
+   DISABLE ANSWERS
+========================= */
+
+function disableAnswers(){
+
+    var buttons =
+        document.querySelectorAll(
+            ".answer-button"
+        );
+
+
+    buttons.forEach(
+        function(button){
+
+            button.disabled = true;
+
+        }
+    );
+
+}
+
+
+
+/* =========================
+   ATTACK
 ========================= */
 
 function playAttack(){
@@ -597,34 +792,49 @@ function playAttack(){
     attackVideoSource.src =
         player.attackVideo;
 
+
     attackVideo.load();
 
-    attackAnimation.classList.add("show");
+
+    attackAnimation.classList.add(
+        "show"
+    );
 
 
     attackVideo.currentTime = 0;
 
-    attackVideo.play().catch(function(){
 
-        console.log(
-            "Attack video is not available yet."
-        );
+    attackVideo.play().catch(
+        function(){
 
-    });
+            console.log(
+                "Attack video unavailable."
+            );
+
+        }
+    );
 
 
     updateHP();
 
 
-    setTimeout(function(){
+    setTimeout(
+        function(){
 
-        attackAnimation.classList.remove("show");
+            attackAnimation.classList.remove(
+                "show"
+            );
 
-        attackVideo.pause();
 
-    }, 1800);
+            attackVideo.pause();
+
+        },
+
+        1500
+    );
 
 }
+
 
 
 /* =========================
@@ -635,6 +845,7 @@ function updateHP(){
 
     playerHp.style.width =
         playerHP + "%";
+
 
     enemyHp.style.width =
         enemyHP + "%";
@@ -652,6 +863,207 @@ function updateHP(){
 }
 
 
+
+/* =========================
+   HINT POWER
+========================= */
+
+document
+    .getElementById("hintPower")
+    .addEventListener(
+        "click",
+        function(){
+
+            if(hintCount <= 0 || answered){
+
+                return;
+
+            }
+
+
+            var correct =
+                questions[currentQuestion].correct;
+
+
+            var buttons =
+                document.querySelectorAll(
+                    ".answer-button"
+                );
+
+
+            var wrongButtons = [];
+
+
+            for(
+                var i = 0;
+                i < buttons.length;
+                i++
+            ){
+
+                if(i !== correct){
+
+                    wrongButtons.push(
+                        buttons[i]
+                    );
+
+                }
+
+            }
+
+
+            if(wrongButtons.length > 0){
+
+                var randomIndex =
+                    Math.floor(
+                        Math.random() *
+                        wrongButtons.length
+                    );
+
+
+                wrongButtons[
+                    randomIndex
+                ].style.opacity = ".35";
+
+
+                wrongButtons[
+                    randomIndex
+                ].disabled = true;
+
+            }
+
+
+            hintCount--;
+
+
+            document.getElementById(
+                "hintCount"
+            ).textContent =
+                hintCount;
+
+
+            if(hintCount === 0){
+
+                this.classList.add(
+                    "used"
+                );
+
+            }
+
+        }
+    );
+
+
+
+/* =========================
+   HEAL POWER
+========================= */
+
+document
+    .getElementById("healPower")
+    .addEventListener(
+        "click",
+        function(){
+
+            if(
+                healCount <= 0 ||
+                playerHP >= 100
+            ){
+
+                return;
+
+            }
+
+
+            playerHP += 25;
+
+
+            if(playerHP > 100){
+
+                playerHP = 100;
+
+            }
+
+
+            healCount--;
+
+
+            updateHP();
+
+
+            document.getElementById(
+                "healCount"
+            ).textContent =
+                healCount;
+
+
+            if(healCount === 0){
+
+                this.classList.add(
+                    "used"
+                );
+
+            }
+
+
+            battleMessage.textContent =
+                player.name +
+                " restores HP!";
+
+        }
+    );
+
+
+
+/* =========================
+   DOUBLE POWER
+========================= */
+
+document
+    .getElementById("doublePower")
+    .addEventListener(
+        "click",
+        function(){
+
+            if(
+                doubleCount <= 0 ||
+                answered
+            ){
+
+                return;
+
+            }
+
+
+            doublePowerActive =
+                true;
+
+
+            doubleCount--;
+
+
+            document.getElementById(
+                "doubleCount"
+            ).textContent =
+                doubleCount;
+
+
+            battleMessage.textContent =
+                "⚡ Your next spell will deal DOUBLE POWER!";
+
+
+            if(doubleCount === 0){
+
+                this.classList.add(
+                    "used"
+                );
+
+            }
+
+        }
+    );
+
+
+
 /* =========================
    GAME OVER
 ========================= */
@@ -661,20 +1073,27 @@ function gameOver(){
     battleMessage.textContent =
         "The Syntax Imp has overwhelmed you.";
 
+
     feedback.textContent =
-        "The trial has ended. Review the lesson and try again.";
+        "The trial has ended. Try again.";
+
 
     feedback.className =
         "feedback wrong";
 
 
-    setTimeout(function(){
+    setTimeout(
+        function(){
 
-        location.reload();
+            location.reload();
 
-    }, 2500);
+        },
+
+        2000
+    );
 
 }
+
 
 
 /* =========================
@@ -689,26 +1108,29 @@ function finishGame(){
         questions.length;
 
 
-    document
-        .getElementById("finalScore")
-        .textContent =
+    document.getElementById(
+        "finalScore"
+    ).textContent =
         score;
 
 
-    document
-        .getElementById("finalEssence")
-        .textContent =
+    document.getElementById(
+        "finalEssence"
+    ).textContent =
         essence;
 
 
-    document
-        .getElementById("resultScreen")
-        .classList.add("show");
+    document.getElementById(
+        "resultScreen"
+    ).classList.add(
+        "show"
+    );
 
 
     saveBookProgress();
 
 }
+
 
 
 /* =========================
@@ -735,3 +1157,11 @@ function saveBookProgress(){
     );
 
 }
+
+
+
+/* =========================
+   INITIALIZE
+========================= */
+
+updateHP();

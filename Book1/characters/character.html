@@ -19,16 +19,46 @@
 <body>
 
 <!-- =========================
-     CINEMATIC INTRO VIDEO
+     STORY START SCREEN
 ========================= -->
 
-<div class="intro-video-screen" id="introVideoScreen">
+<div
+    class="intro-start-screen"
+    id="introStartScreen"
+>
+
+    <div class="intro-start-content">
+
+        <span>THE WITCH WORLD AWAITS</span>
+
+        <h1>CIE-SHARP</h1>
+
+        <p>
+            The Great C# Spellbook has been corrupted.
+        </p>
+
+        <button id="startStoryButton">
+            ✦ BEGIN THE JOURNEY
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     STORY VIDEO
+========================= -->
+
+<div
+    class="intro-video-screen"
+    id="introVideoScreen"
+>
 
     <video
         id="storyVideo"
-        autoplay
-        muted
         playsinline
+        preload="auto"
     >
 
         <source
@@ -36,14 +66,24 @@
             type="video/mp4"
         >
 
-        Your browser does not support video.
-
     </video>
+
+
+    <!-- SKIP BUTTON -->
+
+    <button
+        id="skipStoryButton"
+        class="skip-story-button"
+    >
+        SKIP STORY →
+    </button>
 
 </div>
 
 
-<!--HEADER -->
+<!-- =========================
+     HEADER
+========================= -->
 
 <header class="game-header">
 
@@ -57,7 +97,7 @@
 
 
     <a
-        href="/lesson.html"
+        href="/Main Menu/lesson.html"
         class="back-button"
     >
         ← Back
@@ -101,7 +141,7 @@
     <div class="characters-container">
 
 
-        <!-- LOGIC WITCH -->
+        <!-- NOE -->
 
         <div
             class="character-card"
@@ -116,7 +156,6 @@
                 >
 
             </div>
-
 
             <div class="character-info">
 
@@ -142,7 +181,7 @@
         </div>
 
 
-        <!-- DATA WITCH -->
+        <!-- RAYNAN -->
 
         <div
             class="character-card"
@@ -157,7 +196,6 @@
                 >
 
             </div>
-
 
             <div class="character-info">
 
@@ -174,7 +212,8 @@
                 </p>
 
                 <small>
-                    📊 C# Fundamentals & Data
+                    📊 C# Fundamentals &
+                    Data
                 </small>
 
             </div>
@@ -182,7 +221,7 @@
         </div>
 
 
-        <!-- CODEWEAVER WITCH -->
+        <!-- PRECY -->
 
         <div
             class="character-card"
@@ -197,7 +236,6 @@
                 >
 
             </div>
-
 
             <div class="character-info">
 
@@ -223,7 +261,7 @@
         </div>
 
 
-        <!-- EMBER WITCH -->
+        <!-- BEA -->
 
         <div
             class="character-card"
@@ -238,7 +276,6 @@
                 >
 
             </div>
-
 
             <div class="character-info">
 
@@ -264,7 +301,7 @@
         </div>
 
 
-        <!-- LOGICRAFT WITCH -->
+        <!-- JOSES -->
 
         <div
             class="character-card"
@@ -279,7 +316,6 @@
                 >
 
             </div>
-
 
             <div class="character-info">
 
@@ -307,7 +343,9 @@
     </div>
 
 
-    <!-- SELECTED CHARACTER= -->
+    <!-- =========================
+         SELECTED PANEL
+    ========================= -->
 
     <div
         class="selected-panel"
@@ -318,16 +356,13 @@
             SELECTED WITCH
         </span>
 
-
         <h2 id="selectedName">
             No Witch Selected
         </h2>
 
-
         <p id="selectedDescription">
             Choose a Witch Guide to begin your journey.
         </p>
-
 
         <button
             id="continueButton"
@@ -346,4 +381,3 @@
 </body>
 
 </html>
-```

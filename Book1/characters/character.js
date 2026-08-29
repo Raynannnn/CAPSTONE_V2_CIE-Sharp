@@ -6,50 +6,80 @@ var characters = {
 
     noe: {
 
-        name:"Logic Witch — Noe",
+        name: "Logic Witch",
+
+        displayName: "Logic Witch — Noe",
+
+        role: "The Problem Solver",
 
         description:
-        "The Problem Solver. Learn C# through logic, reasoning, and problem-solving."
+        "Learn C# through logic, reasoning, and problem-solving.",
+
+        image: "images/noe.png"
 
     },
 
 
     raynan: {
 
-        name:"Data Witch — Raynan",
+        name: "Data Witch",
+
+        displayName: "Data Witch — Raynan",
+
+        role: "The Keeper of Knowledge",
 
         description:
-        "The Keeper of Knowledge. Learn C# through variables, data, and information."
+        "Learn C# through variables, data, and information.",
+
+        image: "images/raynan.png"
 
     },
 
 
     precy: {
 
-        name:"Codeweaver Witch — Precy",
+        name: "Codeweaver Witch",
+
+        displayName: "Codeweaver Witch — Precy",
+
+        role: "The Master of Syntax",
 
         description:
-        "The Master of Syntax. Learn C# through syntax and programming structure."
+        "Learn C# through syntax and programming structure.",
+
+        image: "images/precy.png"
 
     },
 
 
     bea: {
 
-        name:"Ember Witch — Bea",
+        name: "Ember Witch",
+
+        displayName: "Ember Witch — Bea",
+
+        role: "The Challenge Master",
 
         description:
-        "The Challenge Master. Learn C# through practice, challenges, and competition."
+        "Learn C# through practice, challenges, and competition.",
+
+        image: "images/bea.png"
 
     },
 
 
     joses: {
 
-        name:"Logicraft Witch — Joses",
+        name: "Logicraft Witch",
+
+        displayName: "Logicraft Witch — Joses",
+
+        role: "The Creative Builder",
 
         description:
-        "The Creative Builder. Learn C# through applications and creative solutions."
+        "Learn C# through applications and creative solutions.",
+
+        image: "images/joses.png"
 
     }
 
@@ -60,119 +90,302 @@ var characters = {
    ELEMENTS
 ========================= */
 
+var introStartScreen =
+    document.getElementById(
+        "introStartScreen"
+    );
+
+
+var startStoryButton =
+    document.getElementById(
+        "startStoryButton"
+    );
+
+
 var introVideoScreen =
-    document.getElementById("introVideoScreen");
+    document.getElementById(
+        "introVideoScreen"
+    );
+
 
 var storyVideo =
-    document.getElementById("storyVideo");
+    document.getElementById(
+        "storyVideo"
+    );
+
+
+var skipStoryButton =
+    document.getElementById(
+        "skipStoryButton"
+    );
+
 
 var characterScreen =
-    document.getElementById("characterScreen");
+    document.getElementById(
+        "characterScreen"
+    );
+
 
 var characterCards =
-    document.querySelectorAll(".character-card");
+    document.querySelectorAll(
+        ".character-card"
+    );
+
 
 var selectedName =
-    document.getElementById("selectedName");
+    document.getElementById(
+        "selectedName"
+    );
+
 
 var selectedDescription =
-    document.getElementById("selectedDescription");
+    document.getElementById(
+        "selectedDescription"
+    );
+
 
 var continueButton =
-    document.getElementById("continueButton");
+    document.getElementById(
+        "continueButton"
+    );
 
 
 /* =========================
-   VIDEO END
+   START STORY
 ========================= */
 
-storyVideo.addEventListener(
-    "ended",
+startStoryButton.addEventListener(
+    "click",
     function(){
 
-        introVideoScreen.classList.add(
+        introStartScreen.classList.add(
             "fade-out"
         );
 
 
         setTimeout(function(){
 
-            introVideoScreen.style.display =
+            introStartScreen.style.display =
                 "none";
 
-            characterScreen.style.display =
-                "block";
 
-            window.scrollTo({
-                top:0,
-                behavior:"smooth"
-            });
-
-        },1000);
-
-    }
-);
+            introVideoScreen.style.display =
+                "flex";
 
 
-/* =========================
-   CHARACTER SELECTION
-========================= */
+            storyVideo.currentTime = 0;
 
-characterCards.forEach(function(card){
 
-    card.addEventListener(
-        "click",
-        function(){
+            storyVideo.muted = false;
 
-            characterCards.forEach(
-                function(otherCard){
 
-                    otherCard.classList.remove(
-                        "selected"
+            storyVideo.volume = 1;
+
+
+            storyVideo.play().catch(
+                function(error){
+
+                    console.log(
+                        "Video could not start:",
+                        error
                     );
 
                 }
             );
 
 
-            card.classList.add("selected");
+        },800);
+
+    }
+);
 
 
-            var character =
-                card.getAttribute(
-                    "data-character"
-                );
+/* =========================
+   SHOW SKIP AFTER 40 SEC
+========================= */
 
+storyVideo.addEventListener(
+    "timeupdate",
+    function(){
 
-            var data =
-                characters[character];
+        if(storyVideo.currentTime >= 40){
 
-
-            selectedName.textContent =
-                data.name;
-
-
-            selectedDescription.textContent =
-                data.description;
-
-
-            continueButton.disabled =
-                false;
-
-
-            /* =========================
-               SAVE CHARACTER
-            ========================= */
-
-            localStorage.setItem(
-                "selectedCharacter",
-                character
+            skipStoryButton.classList.add(
+                "show"
             );
 
         }
+
+    }
+);
+
+
+/* =========================
+   SKIP STORY
+========================= */
+
+skipStoryButton.addEventListener(
+    "click",
+    function(){
+
+        finishStory();
+
+    }
+);
+
+
+/* =========================
+   VIDEO FINISHED
+========================= */
+
+storyVideo.addEventListener(
+    "ended",
+    function(){
+
+        finishStory();
+
+    }
+);
+
+
+/* =========================
+   FINISH STORY
+========================= */
+
+function finishStory(){
+
+    storyVideo.pause();
+
+    introVideoScreen.classList.add(
+        "fade-out"
     );
 
-});
+
+    setTimeout(function(){
+
+        introVideoScreen.style.display =
+            "none";
+
+
+        characterScreen.style.display =
+            "block";
+
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+
+    },800);
+
+}
+
+
+/* =========================
+   CHARACTER SELECTION
+========================= */
+
+characterCards.forEach(
+    function(card){
+
+        card.addEventListener(
+            "click",
+            function(){
+
+                /* REMOVE OLD SELECTION */
+
+                characterCards.forEach(
+                    function(otherCard){
+
+                        otherCard.classList.remove(
+                            "selected"
+                        );
+
+                    }
+                );
+
+
+                /* SELECT CARD */
+
+                card.classList.add(
+                    "selected"
+                );
+
+
+                /* GET CHARACTER */
+
+                var characterID =
+                    card.getAttribute(
+                        "data-character"
+                    );
+
+
+                var data =
+                    characters[characterID];
+
+
+                if(!data){
+
+                    return;
+
+                }
+
+
+                /* UPDATE PANEL */
+
+                selectedName.textContent =
+                    data.displayName;
+
+
+                selectedDescription.textContent =
+                    data.description;
+
+
+                /* ENABLE BUTTON */
+
+                continueButton.disabled =
+                    false;
+
+
+                /* =========================
+                   SAVE CHARACTER
+                ========================= */
+
+                localStorage.setItem(
+                    "selectedWitch",
+                    data.name
+                );
+
+
+                localStorage.setItem(
+                    "selectedCharacter",
+                    characterID
+                );
+
+
+                localStorage.setItem(
+                    "selectedWitchRole",
+                    data.role
+                );
+
+
+                localStorage.setItem(
+                    "selectedWitchImage",
+                    data.image
+                );
+
+
+                console.log(
+                    "Selected Witch:",
+                    data.name
+                );
+
+            }
+        );
+
+    }
+);
 
 
 /* =========================
@@ -183,19 +396,31 @@ continueButton.addEventListener(
     "click",
     function(){
 
-        var selectedCharacter =
+        var selectedWitch =
             localStorage.getItem(
-                "selectedCharacter"
+                "selectedWitch"
             );
 
 
-        if(selectedCharacter){
+        if(!selectedWitch){
 
-            window.location.href =
-                "book1.html";
+            alert(
+                "Please choose a Witch Guide first."
+            );
+
+            return;
 
         }
 
+
+        console.log(
+            "Entering Book I as:",
+            selectedWitch
+        );
+
+
+        window.location.href =
+            "/Book1/book1.html";
+
     }
 );
-
