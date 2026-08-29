@@ -1,4 +1,4 @@
-/*CHARACTER DATA */
+/*CHARACTER DATA*/
 
 var characters = {
 
@@ -124,9 +124,7 @@ var characters = {
 };
 
 
-/* =========================================================
-   ELEMENTS
-========================================================= */
+/* ELEMENTS */
 
 var characterModal =
     document.getElementById("characterModal");
@@ -186,16 +184,70 @@ var videoPlaceholder =
     document.getElementById("videoPlaceholder");
 
 
-/* =========================================================
-   TEMPORARY SELECTED CHARACTER
-========================================================= */
+/* TEMPORARY SELECTED CHARACTER */
 
 var currentSelectedCharacter = null;
 
 
-/* =========================================================
-   OPEN CHARACTER MODAL
-========================================================= */
+/* VIDEO RESET */
+
+function resetCharacterVideo(){
+
+    if(!characterVideo){
+
+        return;
+
+    }
+
+    characterVideo.pause();
+
+    characterVideo.currentTime = 0;
+
+    characterVideoSource.src = "";
+
+    characterVideo.load();
+
+}
+
+
+/* PLAY CHARACTER VIDEO */
+
+function playCharacterVideo(){
+
+    if(!characterVideo){
+
+        return;
+
+    }
+
+    characterVideo.loop = true;
+
+    characterVideo.muted = false;
+
+    var playPromise =
+        characterVideo.play();
+
+    if(playPromise !== undefined){
+
+        playPromise.catch(function(){
+
+            /*
+            Browser autoplay protection may prevent
+            the video from starting automatically.
+            */
+
+            console.log(
+                "Video autoplay was blocked by the browser."
+            );
+
+        });
+
+    }
+
+}
+
+
+/* OPEN CHARACTER MODAL */
 
 function openCharacterModal(){
 
@@ -204,127 +256,175 @@ function openCharacterModal(){
 }
 
 
-/* =========================================================
-   CLOSE CHARACTER MODAL
-========================================================= */
+/* CLOSE CHARACTER MODAL*/
 
 function closeCharacterModal(){
+
+    resetCharacterVideo();
 
     characterModal.classList.remove("show");
 
 }
 
 
-/* =========================================================
-   OPEN EVENTS
-========================================================= */
+/* OPEN EVENTS */
 
 openCharacterSelect.addEventListener(
     "click",
-    openCharacterModal
+    function(){
+
+        openCharacterModal();
+
+    }
 );
 
 
 closeCharacterSelect.addEventListener(
     "click",
-    closeCharacterModal
+    function(){
+
+        closeCharacterModal();
+
+    }
 );
 
 
 changeCharacterButton.addEventListener(
     "click",
-    openCharacterModal
+    function(){
+
+        openCharacterModal();
+
+    }
 );
 
 
-/* =========================================================
-   CHARACTER SELECTION
-========================================================= */
+/* CHARACTER SELECTION */
 
 characterOptions.forEach(function(option){
 
-    option.addEventListener("click", function(){
+    option.addEventListener(
+        "click",
+        function(){
 
-        var characterId =
-            option.getAttribute("data-character");
+            var characterId =
+                option.getAttribute(
+                    "data-character"
+                );
 
-        var character =
-            characters[characterId];
-
-        currentSelectedCharacter =
-            characterId;
-
-
-        /* remove previous selection */
-
-        characterOptions.forEach(
-            function(item){
-
-                item.classList.remove("selected");
-
-            }
-        );
+            var character =
+                characters[characterId];
 
 
-        /* select current character */
-
-        option.classList.add("selected");
-
-
-        /* details */
-
-        detailClass.innerText =
-            character.className;
-
-        detailName.innerText =
-            character.name;
-
-        detailSpecialty.innerText =
-            character.specialty;
-
-        detailDescription.innerText =
-            character.description;
-
-        detailStat.innerText =
-            character.stat;
+            currentSelectedCharacter =
+                characterId;
 
 
-        /* video */
+            /* REMOVE PREVIOUS SELECTION */
 
-        characterVideoSource.src =
-            character.video;
+            characterOptions.forEach(
+                function(item){
 
-        characterVideo.load();
+                    item.classList.remove(
+                        "selected"
+                    );
+
+                }
+            );
 
 
-        videoPlaceholder.innerText =
-            "Character animation preview: " +
-            character.name;
+            /* SELECT CURRENT CHARACTER */
+
+            option.classList.add(
+                "selected"
+            );
 
 
-        /* show details */
+            /* CHARACTER DETAILS */
 
-        characterDetails.classList.remove("hidden");
+            detailClass.innerText =
+                character.className;
 
-        /* scroll to details */
+            detailName.innerText =
+                character.name;
 
-        setTimeout(function(){
+            detailSpecialty.innerText =
+                character.specialty;
 
-            characterDetails.scrollIntoView({
-                behavior:"smooth",
-                block:"nearest"
-            });
+            detailDescription.innerText =
+                character.description;
 
-        },100);
+            detailStat.innerText =
+                character.stat;
 
-    });
+
+            /* RESET OLD VIDEO */
+
+            resetCharacterVideo();
+
+
+            /* LOAD NEW VIDEO */
+
+            characterVideoSource.src =
+                character.video;
+
+            characterVideo.loop = true;
+
+            characterVideo.load();
+
+
+            videoPlaceholder.innerText =
+                "Character animation preview: " +
+                character.name;
+
+
+            /* SHOW DETAILS */
+
+            characterDetails.classList.remove(
+                "hidden"
+            );
+
+
+            /* PLAY VIDEO */
+
+            characterVideo.addEventListener(
+                "loadeddata",
+                function(){
+
+                    playCharacterVideo();
+
+                },
+                {
+                    once: true
+                }
+            );
+
+
+            /* SCROLL TO DETAILS */
+
+            setTimeout(
+                function(){
+
+                    characterDetails.scrollIntoView({
+
+                        behavior: "smooth",
+
+                        block: "nearest"
+
+                    });
+
+                },
+                100
+            );
+
+        }
+    );
 
 });
 
 
-/* =========================================================
-   CONFIRM CHARACTER
-========================================================= */
+/* 
+   CONFIRM CHARACTER */
 
 confirmCharacter.addEventListener(
     "click",
@@ -342,10 +442,12 @@ confirmCharacter.addEventListener(
 
 
         var character =
-            characters[currentSelectedCharacter];
+            characters[
+                currentSelectedCharacter
+            ];
 
 
-        /* save */
+        /* SAVE CHARACTER */
 
         localStorage.setItem(
             "cieSharpCharacter",
@@ -353,14 +455,19 @@ confirmCharacter.addEventListener(
         );
 
 
-        /* update main card */
+        /* UPDATE MAIN CHARACTER CARD */
 
         updateSelectedCharacter(
             character
         );
 
 
-        /* close modal */
+        /* STOP VIDEO */
+
+        resetCharacterVideo();
+
+
+        /* CLOSE MODAL */
 
         closeCharacterModal();
 
@@ -368,9 +475,7 @@ confirmCharacter.addEventListener(
 );
 
 
-/* =========================================================
-   UPDATE SELECTED CHARACTER
-========================================================= */
+/* UPDATE SELECTED CHARACTER */
 
 function updateSelectedCharacter(character){
 
@@ -386,18 +491,25 @@ function updateSelectedCharacter(character){
     selectedCharacterRole.innerText =
         character.fullName;
 
-    /* remove old color */
+
+    /* REMOVE OLD COLOR */
 
     selectedCharacterCard.classList.remove(
+
         "logic",
+
         "data",
+
         "codeweaver",
+
         "ember",
+
         "logiccraft"
+
     );
 
 
-    /* add new color */
+    /* ADD NEW COLOR */
 
     selectedCharacterCard.classList.add(
         character.colorClass
@@ -406,9 +518,7 @@ function updateSelectedCharacter(character){
 }
 
 
-/* =========================================================
-   LOAD SAVED CHARACTER
-========================================================= */
+/* LOAD SAVED CHARACTER */
 
 function loadSavedCharacter(){
 
@@ -453,9 +563,7 @@ function loadSavedCharacter(){
 }
 
 
-/* =========================================================
-   BOOK 1
-========================================================= */
+/* BOOK 1 */
 
 function openBook1(){
 
@@ -484,9 +592,7 @@ function openBook1(){
 }
 
 
-/* =========================================================
-   CLICK OUTSIDE MODAL
-========================================================= */
+/* CLICK OUTSIDE MODAL */
 
 characterModal.addEventListener(
     "click",
@@ -504,15 +610,12 @@ characterModal.addEventListener(
 );
 
 
-/* =========================================================
-   LOAD ON START
-========================================================= */
+/* LOAD ON START */
 
 loadSavedCharacter();
 
-/* =========================================================
-   BACKGROUND MUSIC
-========================================================= */
+
+/* BACKGROUND MUSIC */
 
 var bgMusic =
     document.getElementById("bgMusic");
@@ -521,18 +624,20 @@ var musicButton =
     document.getElementById("musicButton");
 
 
-/* Volume */
+/* VOLUME */
 
 bgMusic.volume = 1.00;
 
 
-/* Try to remember music setting */
+/* REMEMBER MUSIC SETTING */
 
 var musicEnabled =
-    localStorage.getItem("cieSharpMusic");
+    localStorage.getItem(
+        "cieSharpMusic"
+    );
 
 
-/*  MUSIC BUTTON */
+/* MUSIC BUTTON */
 
 musicButton.addEventListener(
     "click",
@@ -541,23 +646,28 @@ musicButton.addEventListener(
         if(bgMusic.paused){
 
             bgMusic.play()
-                .then(function(){
+                .then(
+                    function(){
 
-                    musicButton.innerText = "🔊";
+                        musicButton.innerText =
+                            "🔊";
 
-                    localStorage.setItem(
-                        "cieSharpMusic",
-                        "on"
-                    );
+                        localStorage.setItem(
+                            "cieSharpMusic",
+                            "on"
+                        );
 
-                })
-                .catch(function(){
+                    }
+                )
+                .catch(
+                    function(){
 
-                    alert(
-                        "Click the music button again to start the music."
-                    );
+                        alert(
+                            "Click the music button again to start the music."
+                        );
 
-                });
+                    }
+                );
 
         }
 
@@ -565,7 +675,8 @@ musicButton.addEventListener(
 
             bgMusic.pause();
 
-            musicButton.innerText = "🔇";
+            musicButton.innerText =
+                "🔇";
 
             localStorage.setItem(
                 "cieSharpMusic",
@@ -576,3 +687,30 @@ musicButton.addEventListener(
 
     }
 );
+
+
+/* START MUSIC IF PREVIOUSLY ENABLED */
+
+if(
+    musicEnabled === "on"
+){
+
+    bgMusic.play()
+        .then(
+            function(){
+
+                musicButton.innerText =
+                    "🔊";
+
+            }
+        )
+        .catch(
+            function(){
+
+                musicButton.innerText =
+                    "🔇";
+
+            }
+        );
+
+}
